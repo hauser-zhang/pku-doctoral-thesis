@@ -1,0 +1,146 @@
+% !TeX program = xelatex
+% ============================================================
+% 中文学术论文 XeLaTeX 模板
+% 排版参数参考：https://github.com/hauser-zhang/pku-doctoral-thesis
+% （基于 pkuthss v1.9.4 校正版的页边距 / 字体 / 标题字号体系，面向单篇学术论文）
+%
+% 特性：
+%   1) 正文宋体小四 + Times New Roman，固定行距 20pt，首行缩进 2 字符
+%   2) 页边距：上 3.0 / 下 2.5 / 左 2.6 / 右 2.6 cm；页眉距顶 2.0 cm、页脚距底 1.75 cm
+%   3) 标题层级：章标题黑体三号居中（段前 24pt / 段后 18pt）；
+%      一级节标题黑体四号（24pt / 6pt）；二级节标题黑体 13pt（12pt / 6pt）
+%   4) 脚注：小五宋体、悬挂缩进；脚注条目用 GB/T 7714 类型标识 [J]/[M]/[N]/[Z]
+%   5) 正文 \upcite{n} 上标点击跳转至文末文献；脚注序号由 hyperref 双向跳转
+%   6) 来源与邮箱均显示完整 URL/地址，xurl 保证长链接自动换行
+%   7) 作者单位与邮箱置于首页页下脚注，通讯作者用 \dagger (†) 标注
+%   8) 参考文献单独起页
+%
+% 编译：xelatex journal-article-template.tex
+% 依赖：TeX Live 2023+ 或 MiKTeX 25+；宏包 ctex、fontspec、geometry、amsmath、
+%       footmisc、hyperref、xurl（均为主流发行版预装）
+% ============================================================
+\documentclass[UTF8, a4paper, 12pt]{ctexart}
+
+% ---------- 字体：英文/数字 Times New Roman，中文宋体，标题黑体 ----------
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+
+% ---------- 页面尺寸 ----------
+\usepackage[top=3.0cm, bottom=2.5cm, left=2.6cm, right=2.6cm,
+            headsep=0.5cm, footskip=0.75cm]{geometry}
+\usepackage{amsmath, amssymb}
+
+% ---------- 脚注与超链接 ----------
+% 脚注：小五宋体、悬挂缩进
+\usepackage[hang, flushmargin, multiple]{footmisc}
+\renewcommand{\footnotesize}{\fontsize{9pt}{12pt}\selectfont}
+\setlength{\footnotesep}{6bp}
+% 超链接（hidelinks 保持印刷外观；脚注序号由 hyperref 自动双向跳转）
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}   % 长 URL 自动换行
+\urlstyle{same}     % URL 使用正文衬线字体
+
+% 正文 [n] 上标：点击跳转到文末对应文献条目
+\newcommand{\upcite}[1]{\textsuperscript{\hyperref[ref:#1]{[#1]}}}
+% 参考文献条目：生成供 \upcite 跳转的锚点，参数为 {编号}{GB/T 7714 条目文本}
+\newcommand{\bibentry}[2]{\phantomsection\label{ref:#1}{\refsize\noindent #2}}
+
+% ---------- 正文：宋体小四(12pt)，固定行距 20pt，首行缩进 2 字符 ----------
+\linespread{1}
+\setlength{\parindent}{2\ccwd}
+\newcommand{\bodysize}{\fontsize{12pt}{20pt}\selectfont}
+
+% ---------- 标题层级 ----------
+\ctexset{
+  section = {
+    beforeskip = 24bp, afterskip = 18bp,
+    format = {\linespread{1.0}\zihao{3}\bfseries\centering}
+  },
+  subsection = {
+    beforeskip = 24bp, afterskip = 6bp,
+    format = {\linespread{1.0}\zihao{4}\bfseries}
+  },
+  subsubsection = {
+    beforeskip = 12bp, afterskip = 6bp,
+    format = {\linespread{1.0}\fontsize{13bp}{15.6bp}\selectfont\bfseries}
+  }
+}
+\setcounter{secnumdepth}{0}
+
+% ---------- 参考文献字号：五号宋体，GB/T 7714-2015 ----------
+\newcommand{\refsize}{\fontsize{10.5pt}{16pt}\selectfont}
+
+\begin{document}
+\bodysize
+\pagestyle{plain}
+
+% ============================================================
+% 标题与作者区
+%   - 作者上标数字对应单位脚注；\dagger 标示通讯作者
+%   - 单位与邮箱写作 \footnotetext[编号]{...}
+%   - 三个作者脚注后 \setcounter{footnote}{0}，使正文来源脚注从 1 重新编号
+% ============================================================
+\begin{center}
+{\heiti\zihao{3}\bfseries 此处填写论文标题}
+
+\vspace{8bp}
+{\zihao{-4}\songti 作者甲\textsuperscript{1,$\dagger$}\quad 作者乙\textsuperscript{2}}
+\end{center}
+\footnotetext[1]{\songti 单位一；E-mail: \href{mailto:name1@example.com}{name1@example.com}}
+\footnotetext[2]{\songti 单位二；E-mail: \href{mailto:name2@example.com}{name2@example.com}}
+\footnotetext[$\dagger$]{\songti $\dagger$ 通讯作者}
+\setcounter{footnote}{0}
+
+% ============================================================
+% 摘要与关键词
+% ============================================================
+\section{摘要}
+
+在此填写摘要。摘要应概括研究背景、方法、主要发现与结论。
+
+\noindent 关键词：关键词一；关键词二；关键词三；关键词四；关键词五
+
+% ============================================================
+% 正文示例：\section 为章级标题，\subsection 为一级节标题
+%   引用来源示例：\footnote{作者. 题名[J]. 期刊, 年, 卷(期).}\upcite{1}
+% ============================================================
+\section{引言}
+
+在此填写引言。此处展示脚注与引用的写法：带有明确出处的关键论断之后，
+先以 \verb|\footnote{...}| 给出 GB/T 7714 格式的完整来源及可点击 URL，
+再以 \verb|\upcite{n}| 标注文末文献编号\footnote{作者. 题名[J]. 期刊, 2024, 10(2): 1-10. \url{https://doi.org/10.XXXX/XXXX}.}\upcite{1}。
+
+\section{一、第一章标题}
+
+\subsection{（一）第一节标题}
+
+在此填写正文。文献引用写作 \verb|\upcite{2}|，渲染为上标 [2]，点击可跳转至文末对应文献\upcite{2}。
+
+\subsection{（二）第二节标题}
+
+在此填写正文。
+
+\section{二、第二章标题}
+
+在此填写正文。
+
+\section{结语}
+
+在此填写结语。
+
+% ============================================================
+% 参考文献：\cleardoublepage 使其单独起页
+%   \bibentry{编号}{[编号] GB/T 7714-2015 条目}
+%   在线资源用 [J/OL]、[M/OL]、[Z/OL]、[R/OL]，并给出完整 URL
+% ============================================================
+\cleardoublepage   % 参考文献单独起页
+\section{参考文献}
+
+\bibentry{1}{[1] 作者. 题名[J]. 期刊, 2024, 10(2): 1-10.}
+
+\bibentry{2}{[2] 作者. 书名[M]. 北京: 出版社, 2020.}
+
+\bibentry{3}{[3] 机构. 文件题名[Z/OL]. 2025-08. \url{https://example.org/document}.}
+
+\end{document}
